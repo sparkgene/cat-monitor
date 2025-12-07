@@ -1,0 +1,10 @@
+[project]
+name = "CatGateway"
+version = "0.1.0"
+description = "Cat monitor gateway for monitoring"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bleak==2.0.0",
+    "awsiotsdk==1.26.0"
+]

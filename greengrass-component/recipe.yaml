@@ -1,0 +1,35 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "{COMPONENT_NAME}"
+ComponentVersion: "{COMPONENT_VERSION}"
+ComponentDescription: "Cat monitor gateway program"
+ComponentPublisher: "{COMPONENT_AUTHOR}"
+ComponentConfiguration:
+  DefaultConfiguration:
+    accessControl:
+      aws.greengrass.ipc.mqttproxy:
+        "com.example.CatMonitorGateway:pub":
+          policyDescription: Allows access to publish to topic.
+          operations:
+            - "aws.greengrass#PublishToIoTCore"
+          resources:
+            - "*"
+Manifests:
+  - Platform:
+      os: linux
+    Artifacts:
+      - Uri: "s3://BUCKET_NAME/COMPONENT_NAME/COMPONENT_VERSION/com.example.CatMonitorGateway.zip"
+        Unarchive: ZIP
+    Lifecycle:
+      install:
+        Timeout: 300
+        Script: |-
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          cd {artifacts:decompressedPath}/com.example.CatMonitorGateway
+          $HOME/.local/bin/uv sync
+      run:
+        Setenv:
+          DATA_COLLECT_THING_NAME: "CatGateway1"
+        Script: |-
+          cd {artifacts:decompressedPath}/com.example.CatMonitorGateway
+          $HOME/.local/bin/uv run python3 main.py

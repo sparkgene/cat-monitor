@@ -1,0 +1,19 @@
+{
+  "component": {
+    "com.example.CatMonitorGateway": {
+      "author": "Sparkgene",
+      "version": "NEXT_PATCH",
+      "build": {
+        "build_system": "zip",
+        "options": {
+          "zip_name": "com.example.CatMonitorGateway"
+        }
+      },
+      "publish": {
+        "bucket": "",
+        "region": "ap-northeast-1"
+      }
+    }
+  },
+  "gdk_version": "1.6.2"
+}
