@@ -19,7 +19,6 @@ SCAN_OK_INTERVAL_SEC = 30
 SCAN_NG_INTERVAL_SEC = 1
 SCAN_TIMEOUT_SEC = 10
 thing_name = os.environ.get("AWS_IOT_THING_NAME")
-data_collect_thing_name = os.environ.get("DATA_COLLECT_THING_NAME")
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"

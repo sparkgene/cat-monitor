@@ -9,6 +9,7 @@
 // === 設定パラメータ ===
 #define SLEEP_DURATION_SEC 45
 #define ADVERTISE_DURATION_MS 15000
+// デバッグ用で液晶に情報を表示
 #define DISPLAY_ENABLED false
 
 RTC_DATA_ATTR int bootCount = 0;
